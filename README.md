@@ -73,4 +73,4 @@ The included Excel profiles are synthetic demonstration inputs, not experimental
 
 ## Citation and license
 
-Add the final manuscript citation, author names, DOI and an institution-approved software license before public release. No license has been selected on behalf of the authors.
+This work can be cited. Adade E.E., Imtiaz Y., Lashkari M., Singha S., Fuchs G., Yigit MV. (2026). Cell-Cell Interfaces Exhibit Distinct Spatial Patterns of GlycoRNA-Associated Fluorescence Revealed by Amplification-Free Imaging......
