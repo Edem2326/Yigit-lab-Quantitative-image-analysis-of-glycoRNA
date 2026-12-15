@@ -1,7 +1,5 @@
 # GlycoRNA Quantitative Imaging Analysis
 
-## Overview
-
 This repository contains MATLAB-based computational workflows developed for the quantitative analysis of cell-surface glycoRNA-associated fluorescence signals.
 
 The analytical workflows support the investigation of the spatial distribution, organization, and association of RNA and glycan fluorescence signals at the cell surface and cell–cell interfaces.
