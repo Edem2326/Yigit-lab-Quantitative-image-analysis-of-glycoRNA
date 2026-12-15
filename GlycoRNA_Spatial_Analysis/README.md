@@ -71,6 +71,3 @@ Choose parameters a priori based on sampling, optical resolution and preprocessi
 
 The included Excel profiles are synthetic demonstration inputs, not experimental data. They exercise both analysis branches. No MATLAB runtime validation has been performed for this repository version. Compare results with the original script and inspect diagnostics before publication.
 
-## Citation and license
-
-This work can be cited. Adade E.E., Imtiaz Y., Lashkari M., Singha S., Fuchs G., Yigit MV. (2026). Cell-Cell Interfaces Exhibit Distinct Spatial Patterns of GlycoRNA-Associated Fluorescence Revealed by Amplification-Free Imaging......
