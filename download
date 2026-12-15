@@ -1,0 +1,6 @@
+Spatial_Results/
+example_results/
+*.asv
+*.m~
+~$*.xlsx
+.DS_Store
