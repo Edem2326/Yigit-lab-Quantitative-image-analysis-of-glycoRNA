@@ -48,4 +48,6 @@ This work can be cited. Adade E.E., Imtiaz Y., Lashkari M., Singha S., Fuchs G.,
 
 ## Contributors
 
-This code was 
+- [Emmanuel Edem Adade](https://github.com/Edem2326) – Conceptualization, writing code, algorithm development and implementation
+- Mehmet Yigit – Conceptualization & Supervision. 
+
