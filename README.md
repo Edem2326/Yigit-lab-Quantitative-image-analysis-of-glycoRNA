@@ -1,76 +1,55 @@
-# GlycoRNA spatial association analysis
+# GlycoRNA Quantitative Imaging Analysis
 
-MATLAB workflow for quantifying spatial association between RNA in situ hybridization (RISH) and wheat germ agglutinin (WGA) fluorescence line profiles. Supports U1, Y5 and P27 across-cell and along-membrane profiles.
+## Overview
 
-## Requirements
+This repository contains MATLAB-based computational workflows developed for the quantitative analysis and visualization of cell-surface glycoRNA-associated fluorescence signals.
 
-- MATLAB R2020a or newer (proposed minimum; not runtime verified).
-- Signal Processing Toolbox (`findpeaks`).
-- Statistics and Machine Learning Toolbox (`mad`).
+The analytical workflows support the investigation of the spatial distribution, organization, and association of RNA and glycan fluorescence signals at the cell surface and cell–cell interfaces.
 
-## Usage
+## Analytical Workflows
 
-Clone or download this repository, open MATLAB in the repository folder, and run:
+### 1. Fluorescence Intensity Normalization
 
-```matlab
-glycoRNA_spatial_analysis('example_data', 'example_results')
-```
+- Min–max normalization of fluorescence intensity profiles.
+- Standardization of fluorescence intensity scales across profiles.
+- Preparation of fluorescence profiles for comparative analysis and visualization.
 
-For experimental data, substitute your own input and output directories. Use a fresh output directory for each run to avoid stale diagnostic plots. Existing result workbooks in the output directory are replaced.
+### 2. Spatial Heatmap Analysis
 
-## Input format
+- Spatial alignment of fluorescence intensity profiles.
+- Visualization of RNA and glycan signal distributions.
+- Generation of heatmaps to characterize spatial organization at cell–cell interfaces.
+- Comparative visualization across fluorescence channels and experimental conditions.
 
-One `.xlsx` file per profile, with a header row and five numeric columns in this exact order:
+### 3. Spatial Association Analysis
 
-| Distance | Membrane | WGA | Target | DAPI |
-|---|---|---|---|---|
-| Spatial coordinate | Membrane marker intensity | WGA intensity | RISH intensity | Nuclear marker intensity |
+- Membrane-restricted Pearson correlation.
+- RNA–glycan peak coincidence analysis.
+- Quantification of spatial peak displacement.
+- Membrane-associated RNA enrichment.
+- Circular-shift randomization.
+- Chance-corrected peak coincidence.
 
-Filenames must contain one target identifier (`U1`, `Y5`, `P27`) and one profile identifier (`Across`, `Membrane`), e.g. `U1_Across_01.xlsx`. Distances must be unique; rows are sorted by distance. Nonfinite rows are removed across all five channels. Use consistent distance units (preferably µm), sampling, and fluorescence preprocessing across profiles. The script does not normalize intensities or subtract background. The prominence threshold is in the supplied intensity units; 0.10 is appropriate only if justified for the chosen intensity scale.
+## Software Requirements
 
-## Parameters
+The analytical workflows are implemented in MATLAB. Additional toolbox requirements, input formats, analytical parameters, and execution instructions are provided in the documentation accompanying each workflow.
 
-Edit the user settings section of the MATLAB function before running.
+## Reproducibility
 
-| Parameter | Default | Meaning |
-|---|---:|---|
-| `minProminence` | 0.10 | Minimum peak prominence in input intensity units |
-| `matchTolerance` | 1.0 | Maximum peak separation in input distance units |
-| `boundaryHalfWidth` | 1.0 | Half-width of membrane ROI in input distance units |
-| `nPermutations` | 1000 | Number of random circular shifts |
-| `wgaMADMultiplier` | 1.0 | Multiplier of median absolute deviation for WGA threshold |
-| RNG seed | 1 | Fixed Twister seed |
+The scripts are organized to facilitate reproducible quantitative imaging analysis. Users should maintain consistent spatial sampling, fluorescence preprocessing, and analytical parameters across comparable experimental conditions.
 
-Choose parameters a priori based on sampling, optical resolution and preprocessing; report actual values in the manuscript. Defaults are inherited from the original script, not independently validated.
+## Interpretation
 
-## Analysis
+The analytical workflows quantify fluorescence intensity distributions and spatial associations between RNA and glycan signals. Spatial association does not independently establish direct molecular interactions.
 
-**Across-cell:** The strongest membrane-marker value in each outer 40% of the profile defines a boundary. ROIs extend by the specified half-width on either side. The script calculates absolute displacement of RISH and WGA maxima, Pearson correlations within each ROI and their union, membrane-to-interior mean RISH ratio, and the fraction of nonnegative boundary RISH intensity at WGA-positive positions. WGA positivity is defined as the boundary median plus the specified multiplier of the unscaled median absolute deviation.
+## Associated Publication
 
-**Along-membrane:** Peaks are detected by prominence. Eligible RISH–WGA peak pairs are greedily matched in ascending order of absolute separation, without reusing peaks. Coincidence is reported relative to each channel's peak count. Random circular shifts of RISH peak positions preserve circular spacing and count; WGA positions remain fixed. Chance-corrected coincidence is `(observed - null mean)/(1 - null mean)`. The one-sided Monte Carlo p-value is `(1 + number of null values >= observed)/(1 + number of valid shifts)`.
+*Amplification-free imaging reveals the spatial organization of cell-surface glycoRNA-associated signals at cell–cell interfaces.*
 
-## Outputs
+## Citation
 
-- `RISH_WGA_Spatial_Association_Results.xlsx`: one row per analyzed input profile, with separate sheets for across-cell and along-membrane results when available.
-- Profile-specific PNG diagnostic plots (300 dpi).
-- Null distribution plots for eligible along-membrane profiles.
-- Undefined metrics are represented by NaN (may appear blank in Excel).
+If you use these analytical workflows in your research, please cite the associated publication.
 
-## Limitations and quality control
+## License
 
-- Across-cell scans must start outside the cell and finish outside it. Inspect boundary locations visually; the algorithm does not establish that each maximum is a genuine membrane peak.
-- Boundary maxima are not prominence-filtered; noise or flat signals, particularly negative controls, can yield misleading displacement values.
-- Greedy matching does not guarantee maximum-cardinality matching. The original matching method is retained to avoid silently changing the analysis.
-- Circular shifts assume a periodic null model; assess suitability for open membrane traces and nonuniform sampling. Matching distances remain linear, including near endpoints.
-- A constant WGA signal can classify all boundary positions as positive under the inclusive threshold. Inspect such profiles.
-- Intensity fractions are sample-weighted rather than distance-weighted; use uniform sampling for interpretation.
-- Profile-level p-values do not account for biological replicate nesting or multiple testing. Perform appropriate downstream inference separately.
-- Spatial association does not establish molecular binding or direct colocalization.
-
-## Example data and validation
-
-The included Excel profiles are synthetic demonstration inputs, not experimental data. They exercise both analysis branches. No MATLAB runtime validation has been performed for this repository version. Compare results with the original script and inspect diagnostics before publication.
-
-## Citation and license
-
-This work can be cited. Adade E.E., Imtiaz Y., Lashkari M., Singha S., Fuchs G., Yigit MV. (2026). Cell-Cell Interfaces Exhibit Distinct Spatial Patterns of GlycoRNA-Associated Fluorescence Revealed by Amplification-Free Imaging......
+To be specified.
