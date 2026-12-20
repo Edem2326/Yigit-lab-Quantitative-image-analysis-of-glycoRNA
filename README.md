@@ -2,6 +2,7 @@
 
 This repository contains MATLAB-based computational workflows for the quantitative spatial analysis of cell-surface glycoRNA-associated fluorescence signals. The analytical workflows support the investigation of the spatial distribution, organization, and association of RNA and glycan fluorescence signals at the cell surface and cell–cell interfaces.
 
+This work can be cited with this DOI, 10.6084/m9.figshare.35444845. It's available in [Figshare](10.6084/m9.figshare.35444845)
 ## Analytical Workflows
 
 ### 1. Fluorescence Intensity Normalization
